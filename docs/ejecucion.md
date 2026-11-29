@@ -31,9 +31,9 @@ En esta corrida pasaron las 11 pruebas: seis casos de UI (siete ejecuciones por 
 
 ## Comandos y resultados
 
-La revisión inicial incluyó el estado de Git, los archivos del proyecto, el README, las dependencias, la configuración y los reportes de la preentrega. La copia recién clonada estaba limpia. El trabajo se hizo en la rama `proyecto-final-integrador`.
+Al principio revisé el estado de Git, los archivos del proyecto, el README, las dependencias, la configuración y los reportes de la preentrega. Cloné el repositorio y confirmé que estaba limpio. Trabajé en la rama `proyecto-final-integrador`.
 
-Se creó el entorno con Python 3.12.14 y se instalaron las dependencias desde `requirements.txt`. Tanto la instalación como las pruebas en vivo necesitaron conexión a Internet. Los comandos de la tabla se ejecutaron desde la carpeta raíz, usando Python del entorno virtual.
+Creé el entorno con Python 3.12.14 e instalé las dependencias desde `requirements.txt`. Tanto la instalación como las pruebas en vivo necesitaron conexión a Internet. Los comandos de la tabla se ejecutaron desde la carpeta raíz, usando Python del entorno virtual.
 
 | Comando (argumentos después de `python -m`) | Resultado |
 |---|---|
@@ -51,9 +51,9 @@ Durante la corrida, JSONPlaceholder respondió a las cuatro pruebas: GET devolvi
 
 ## Fallos investigados y evidencia
 
-**UI-06, primera corrida.** Selenium agotó el tiempo de espera del formulario después de pulsar Checkout. La captura y la URL mostraban `/cart.html` con la mochila en el carrito. En la prueba aislada se abrió `/checkout-step-one.html`, pero los campos quedaron vacíos y la espera del botón Finish llegó a 10 s. Se guardaron las dos capturas. [Carrito](../reports/primera-corrida/evidencias/test_UI_06_confirmar_pedido_20261129_162349_103687.png) · [Formulario](../reports/checkout-aislado/evidencias/test_UI_06_confirmar_pedido_20261129_162433_179923.png).
+**UI-06, primera corrida.** Selenium agotó el tiempo de espera del formulario después de pulsar Checkout. La captura y la URL mostraban `/cart.html` con la mochila en el carrito. En la prueba aislada se abrió `/checkout-step-one.html`, pero los campos quedaron vacíos y la espera del botón Finish llegó a 10 s. Guardé las dos capturas. [Carrito](../reports/primera-corrida/evidencias/test_UI_06_confirmar_pedido_20261129_162349_103687.png) · [Formulario](../reports/checkout-aislado/evidencias/test_UI_06_confirmar_pedido_20261129_162433_179923.png).
 
-En el perfil temporal de WebDriver se desactivaron el guardado de contraseñas y el aviso de credenciales expuestas. Después de ese cambio, UI-06 llegó a la confirmación en la prueba aislada y en las dos corridas completas. Es posible que un aviso del gestor de contraseñas hubiera interferido, pero las capturas no muestran ese diálogo y no permiten confirmarlo.
+Desactivé en el perfil temporal de WebDriver el guardado de contraseñas y el aviso de credenciales expuestas. Después de ese cambio, UI-06 llegó a la confirmación en la prueba aislada y en las dos corridas completas. Es posible que un aviso del gestor de contraseñas hubiera interferido, pero las capturas no muestran ese diálogo y no permiten confirmarlo.
 
-**Prueba de las capturas.** Para comprobar el mecanismo, se ejecutó UI-01 con el usuario inválido `qa_user_inexistente`. La prueba falló al esperar el inventario, como era de esperarse: el caso requiere un login válido. El hook guardó un PNG y un TXT con la URL y el título, y añadió la imagen al HTML. Las imágenes del control y de la primera corrida se compararon byte por byte con sus PNG. Esta prueba intencional no forma parte de las once ejecuciones de entrega. [Reporte del control](../reports/control-captura/reporte.html) · [PNG](../reports/control-captura/evidencias/test_UI_01_login_con_usuario_valido_muestra_inventario_20261129_162341_341413.png).
+**Prueba de las capturas.** Para comprobar el mecanismo, ejecuté UI-01 con el usuario inválido `qa_user_inexistente`. La prueba falló al esperar el inventario, como era de esperarse: el caso requiere un login válido. El hook guardó un PNG y un TXT con la URL y el título, y añadió la imagen al HTML. Las imágenes del control y de la primera corrida se compararon byte por byte con sus PNG. Esta prueba intencional no forma parte de las once ejecuciones de entrega. [Reporte del control](../reports/control-captura/reporte.html) · [PNG](../reports/control-captura/evidencias/test_UI_01_login_con_usuario_valido_muestra_inventario_20261129_162341_341413.png).
 

@@ -32,7 +32,7 @@ Estos comandos son para PowerShell. Si usás Linux o macOS, reemplazá el ejecut
 .\.venv\Scripts\python.exe -m pytest tests/test_saucedemo.py::test_UI_06_confirmar_pedido
 ```
 
-Por defecto, Chrome corre en segundo plano y cada prueba usa una sesión nueva. Si querés ver la ventana, antes de correr Pytest configurá `$env:HEADLESS = "false"`. También podés cambiar el sitio o la cuenta con `SAUCEDEMO_URL`, `SAUCEDEMO_USER` y `SAUCEDEMO_PASSWORD`. En `data/saucedemo.json` están las credenciales de prueba y los datos de envío de ejemplo.
+Por defecto, Chrome corre en segundo plano. Cada prueba de UI abre una sesión nueva. Si querés ver la ventana, antes de correr Pytest configurá `$env:HEADLESS = "false"`. También podés cambiar el sitio o la cuenta con `SAUCEDEMO_URL`, `SAUCEDEMO_USER` y `SAUCEDEMO_PASSWORD`. En `data/saucedemo.json` están las credenciales de prueba y los datos de envío de ejemplo.
 
 ## Cómo leer los resultados
 
