@@ -19,6 +19,7 @@ BASE_URL = get_env("SAUCEDEMO_URL", "https://www.saucedemo.com/")
 USERNAME = get_env("SAUCEDEMO_USER", "standard_user")
 PASSWORD = get_env("SAUCEDEMO_PASSWORD", "secret_sauce")
 logger = logging.getLogger(__name__)
+ACTIVE_BROWSER = pytest.StashKey[webdriver.Chrome]()
 
 
 def _build_driver():
@@ -40,15 +41,16 @@ def _build_driver():
 
 
 @pytest.fixture
-def driver():
+def driver(request):
     browser = _build_driver()
+    request.node.stash[ACTIVE_BROWSER] = browser
+    request.addfinalizer(browser.quit)
     browser.implicitly_wait(0)
     browser.set_page_load_timeout(30)
     logger.info("Chrome %s | ChromeDriver %s", browser.capabilities["browserVersion"],
                 browser.capabilities.get("chrome", {}).get("chromedriverVersion", "").split(" ")[0])
     yield browser
     logger.info("Navegador finalizado")
-    browser.quit()
 
 
 @pytest.fixture
@@ -85,14 +87,14 @@ def pytest_runtest_makereport(item, call):
     if not report.failed:
         return
 
-    browser = item.funcargs.get("driver") or item.funcargs.get("logged_driver")
+    browser = item.stash.get(ACTIVE_BROWSER, None)
     if browser is None:
         return
 
     html_path = item.config.getoption("htmlpath") or "reports/ultima/reporte.html"
-    directory = Path(html_path).parent / "evidencias"
+    directory = Path(html_path).resolve().parent / "evidencias"
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    safe_name = re.sub(r"[^\w-]", "_", item.name)
+    safe_name = re.sub(r"[^\w-]", "_", item.name)[:40]
     screenshot = directory / f"{safe_name}_{timestamp}.png"
     try:
         directory.mkdir(parents=True, exist_ok=True)
