@@ -55,7 +55,7 @@ Ante una falla de UI con navegador disponible, el proyecto guarda el PNG y un TX
 | [Matriz de trazabilidad](docs/trazabilidad.md) | Relación de historias con casos y resultados por variante. |
 | [Informe de ejecución](docs/ejecucion.md) | Entorno, comandos, tiempos, incidencias y verificación posterior. |
 | [Registro de defectos](docs/defectos.md) | Defectos reproducidos, severidad, prioridad, estado y evidencia. |
-| [HTML de entrega](reports/entrega/reporte.html) · [log](reports/entrega/execution.log) | Evidencia de la corrida final, independiente de las ejecuciones de trabajo. |
+| [HTML local de entrega](reports/entrega/reporte.html) · [log](reports/entrega/execution.log) | Evidencia de la corrida local de 60,67 s, anterior a las verificaciones del PR. |
 | [Primera corrida](reports/primera-corrida/reporte.html) · [control de captura](reports/control-captura/reporte.html) | Diagnóstico del checkout y comprobación intencional del mecanismo de evidencia. |
 | `reports/reporte.html`, `reports/execution.log` | Evidencias históricas de la preentrega. |
 
@@ -65,4 +65,6 @@ JSONPlaceholder expone datos públicos de muestra y simula POST y DELETE. Se com
 
 El [flujo de GitHub Actions](.github/workflows/qa.yml) está preparado para pull requests a `main` y ejecución manual. Usa Python 3.12 en Windows, instala las dependencias y conserva `reports/ultima/` durante 14 días como artefacto `resultados-pytest`. Solo requiere los permisos de lectura del repositorio y acceso a los dos servicios públicos. La imagen del runner incluye Chrome y ChromeDriver. [Inventario oficial del runner](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md).
 
-La ejecución verificada es local. La primera corrida en Actions queda pendiente de publicar la rama con aprobación del titular. Git conserva el historial en la rama local `proyecto-final-integrador`. El repositorio aprobado se llama `pre-entrega-automation-testing-agustin-brizuela`. La consigna sugiere `proyecto-final-automation-testing-agustin-brizuela`.
+El repositorio de entrega es [ArgusNox/proyecto-final-automation-testing-agustin-brizuela](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela).
+
+El PR #1 se fusionó en `main` el 29/11/2026 con el commit de entrega `65c28e2`. La última corrida de Actions del PR correspondió a `353409c` y aprobó las 11 pruebas en 88,04 s. Al revisar la entrega, GitHub no registraba ninguna corrida en la rama `main` posterior al merge. [PR #1](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/pull/1) · [Commit de entrega](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/commit/65c28e22cb302032aff75450455ed9582142df3f) · [Actions del PR](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302997254).
