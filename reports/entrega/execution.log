@@ -1,0 +1,47 @@
+2026-11-29 16:26:09 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_01_leer_publicacion
+2026-11-29 16:26:09 | INFO | tests.test_api | GET /posts/1
+2026-11-29 16:26:15 | INFO | tests.test_api | HTTP 200 | 6.139 s
+2026-11-29 16:26:15 | INFO | tests.conftest | tests/test_api.py::test_API_01_leer_publicacion | call | passed | 6.143 s
+2026-11-29 16:26:15 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_02_crear_publicacion_simulada
+2026-11-29 16:26:15 | INFO | tests.test_api | POST /posts
+2026-11-29 16:26:16 | INFO | tests.test_api | HTTP 201 | 0.230 s
+2026-11-29 16:26:16 | INFO | tests.conftest | tests/test_api.py::test_API_02_crear_publicacion_simulada | call | passed | 0.232 s
+2026-11-29 16:26:16 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_03_eliminar_publicacion_simulada
+2026-11-29 16:26:16 | INFO | tests.test_api | DELETE /posts/1
+2026-11-29 16:26:19 | INFO | tests.test_api | HTTP 200 | 3.258 s
+2026-11-29 16:26:19 | INFO | tests.conftest | tests/test_api.py::test_API_03_eliminar_publicacion_simulada | call | passed | 3.260 s
+2026-11-29 16:26:19 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_04_publicacion_inexistente
+2026-11-29 16:26:19 | INFO | tests.test_api | GET /posts/999999
+2026-11-29 16:26:20 | INFO | tests.test_api | HTTP 404 | 1.240 s
+2026-11-29 16:26:20 | INFO | tests.conftest | tests/test_api.py::test_API_04_publicacion_inexistente | call | passed | 1.242 s
+2026-11-29 16:26:20 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario
+2026-11-29 16:26:21 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+2026-11-29 16:26:22 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario | call | passed | 0.982 s
+2026-11-29 16:26:22 | INFO | tests.conftest | Navegador finalizado
+2026-11-29 16:26:24 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_02_catalogo_muestra_lista_nombre_y_precio
+2026-11-29 16:26:25 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+2026-11-29 16:26:26 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_02_catalogo_muestra_lista_nombre_y_precio | call | passed | 0.060 s
+2026-11-29 16:26:26 | INFO | tests.conftest | Navegador finalizado
+2026-11-29 16:26:28 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_03_catalogo_contiene_productos_esperados
+2026-11-29 16:26:29 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+2026-11-29 16:26:30 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_03_catalogo_contiene_productos_esperados | call | passed | 0.036 s
+2026-11-29 16:26:30 | INFO | tests.conftest | Navegador finalizado
+2026-11-29 16:26:32 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Backpack]
+2026-11-29 16:26:33 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+2026-11-29 16:26:34 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Backpack] | call | passed | 0.110 s
+2026-11-29 16:26:34 | INFO | tests.conftest | Navegador finalizado
+2026-11-29 16:26:36 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Bike Light]
+2026-11-29 16:26:37 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+2026-11-29 16:26:38 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Bike Light] | call | passed | 0.114 s
+2026-11-29 16:26:38 | INFO | tests.conftest | Navegador finalizado
+2026-11-29 16:26:40 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_05_login_invalido_permanece_en_acceso
+2026-11-29 16:26:41 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+2026-11-29 16:26:42 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_05_login_invalido_permanece_en_acceso | call | passed | 0.471 s
+2026-11-29 16:26:42 | INFO | tests.conftest | Navegador finalizado
+2026-11-29 16:26:44 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_06_confirmar_pedido
+2026-11-29 16:26:45 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+2026-11-29 16:27:06 | INFO | pages.checkout_page | Completando los datos de envío
+2026-11-29 16:27:07 | INFO | pages.checkout_page | Continuando al resumen del pedido
+2026-11-29 16:27:07 | INFO | pages.checkout_page | Confirmando el pedido
+2026-11-29 16:27:08 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_06_confirmar_pedido | call | passed | 21.863 s
+2026-11-29 16:27:08 | INFO | tests.conftest | Navegador finalizado

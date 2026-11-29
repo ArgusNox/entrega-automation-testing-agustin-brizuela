@@ -1,1 +1,1 @@
-\n
+"""Pruebas del proyecto integrador."""

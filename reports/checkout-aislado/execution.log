@@ -1,0 +1,5 @@
+16:24:19 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_06_confirmar_pedido
+16:24:20 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:24:33 | ERROR | tests.conftest | tests/test_saucedemo.py::test_UI_06_confirmar_pedido | call | failed | 11.343 s
+16:24:33 | ERROR | tests.conftest | Captura de tests/test_saucedemo.py::test_UI_06_confirmar_pedido en ..\..\work\checkout\evidencias\test_UI_06_confirmar_pedido_20261129_162433_179923.png
+16:24:33 | INFO | tests.conftest | Navegador finalizado

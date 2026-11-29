@@ -1,108 +1,68 @@
-# Proyecto de pruebas - SauceDemo
+# Proyecto Final Integrador de Automatización QA
 
-Proyecto de automatizacion de algunas funciones de [SauceDemo](https://www.saucedemo.com/). Se uso Python, pytest y Selenium.
+Este proyecto amplía la preentrega de Agustín Brizuela. Automatiza el recorrido de compra en SauceDemo, desde el login hasta la confirmación, y verifica el contrato HTTP de JSONPlaceholder. La suite contiene seis casos de UI y cuatro de API. El carrito se ejecuta con dos productos, para un total de once ejecuciones.
 
-## Proposito
+## Instalación
 
-La idea es probar algunas funciones basicas de la pagina: entrar con un usuario valido, revisar los productos y agregar uno al carrito.
+Se necesitan Python 3.10 o superior, Git, acceso a Internet y Google Chrome para las pruebas de UI. Selenium Manager resuelve el controlador compatible y puede descargarlo en el primer uso. Basta con Python y las dependencias del proyecto para correr el grupo de API.
 
-## Tecnologias usadas
+Desde la raíz del repositorio, en PowerShell:
 
-- Python
-- pytest
-- Selenium WebDriver
-- pytest-html
-- Google Chrome
-
-## Que se prueba
-
-El proyecto incluye las pruebas que pide la pre-entrega:
-
-- Login con el usuario `standard_user` y la contraseña `secret_sauce`.
-- Revision de la lista de productos, sus nombres y precios.
-- Agregar un producto y revisar que aparezca en el carrito.
-- Cada prueba arranca por separado para que no dependa de otra.
-- Reporte HTML con el resultado de la ejecucion.
-
-## Carpetas y archivos
-
-```text
-pages/
-  login_page.py
-  inventory_page.py
-  cart_page.py
-tests/
-  conftest.py
-  test_saucedemo.py
-utils/
-  helpers.py
-reports/
-  reporte.html
-  execution.log
-pytest.ini
-requirements.txt
-```
-
-No se usan datos externos CSV o JSON en este proyecto.
-
-## Antes de empezar
-
-- Python 3.10 o una version mas nueva.
-- Google Chrome instalado.
-- Selenium se encarga de buscar el driver compatible.
-
-## Instalacion
-
-```bash
+```powershell
 python -m venv .venv
-# Windows PowerShell
-.\\.venv\\Scripts\\Activate.ps1
-# macOS/Linux
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-## Como ejecutar
-
-Para correr todas las pruebas:
+En Linux o macOS:
 
 ```bash
-python -m pytest
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest
 ```
 
-Para generar el reporte HTML:
+## Ejecución
 
-```bash
-python -m pytest tests/test_saucedemo.py --html=reports/reporte.html --self-contained-html
-```
-
-El reporte se guarda en `reports/reporte.html`.
-
-Tambien se guarda un log en `reports/execution.log`. Si alguna prueba falla, se guarda una captura y un archivo de texto con la URL en `reports/evidencias/`.
-
-Si quiero ver el navegador mientras corren las pruebas:
+Los ejemplos siguientes usan PowerShell. En Linux o macOS se sustituye el ejecutable por `.venv/bin/python`.
 
 ```powershell
-$env:HEADLESS = "false"
-python -m pytest
+.\.venv\Scripts\python.exe -m pytest -m ui
+.\.venv\Scripts\python.exe -m pytest -m api
+.\.venv\Scripts\python.exe -m pytest tests/test_saucedemo.py::test_UI_06_confirmar_pedido
 ```
 
-La URL y las credenciales se pueden cambiar con variables de entorno, sin tocar el codigo:
+Chrome se inicia en modo headless, con un perfil temporal por prueba. Para ver la ventana, configurar `$env:HEADLESS = "false"` antes de ejecutar. Las variables opcionales `SAUCEDEMO_URL`, `SAUCEDEMO_USER` y `SAUCEDEMO_PASSWORD` permiten cambiar el sitio o la cuenta de demostración. El valor predeterminado apunta al sitio público con su usuario estándar. Las credenciales de prueba inválidas y los datos de envío son ficticios.
+
+## Cómo leer los resultados
+
+Pytest genera un HTML autocontenido en `reports/ultima/reporte.html` y registra la actividad en `reports/ultima/execution.log`. Abrir el HTML en un navegador y expandir la fila de interés para ver el resultado, la duración y, ante un fallo, la traza. Filtrar el log por el identificador del caso para revisar la fase, el estado HTTP o la versión del navegador.
+
+Ante una falla de UI con navegador disponible, el proyecto guarda el PNG y un TXT con URL y título en `evidencias/`, junto al HTML, e incorpora la imagen al reporte. El nombre contiene el test y la fecha/hora. El HTML y el log de trabajo se reemplazan en cada corrida. Para archivar otra ejecución, usar una carpeta nueva en ambas opciones:
 
 ```powershell
-$env:SAUCEDEMO_USER = "standard_user"
-$env:SAUCEDEMO_PASSWORD = "secret_sauce"
-$env:SAUCEDEMO_URL = "https://www.saucedemo.com/"
-python -m pytest
+.\.venv\Scripts\python.exe -m pytest -v --durations=0 --html=reports/mi-corrida/reporte.html -o log_file=reports/mi-corrida/execution.log
 ```
 
-## Casos que quedaron hechos
+## Estructura y evidencias
 
-1. Login correcto: se llega a `/inventory.html` y aparecen productos.
-2. Catalogo: se controla que los productos tengan nombre y precio.
-3. Se revisa que esten `Sauce Labs Backpack` y `Sauce Labs Bike Light`.
-4. Se agrega `Sauce Labs Backpack` y se controla que aparezca en el carrito.
+| Ubicación | Contenido |
+|---|---|
+| `pages/` | Page Objects de login, inventario, carrito y checkout. Contienen selectores, acciones y esperas explícitas. |
+| `tests/` | Casos de UI con Selenium, API con Requests y fixtures de Pytest para sesiones, logging y capturas. |
+| `data/saucedemo.json`, `utils/helpers.py` | Datos de escenarios y lectura de configuración por entorno. |
+| [Diseño y casos](docs/diseno.md) | Épicas, features, historias, criterios, precondiciones, pasos y resultados esperados. |
+| [Matriz de trazabilidad](docs/trazabilidad.md) | Relación de historias con casos y resultados por variante. |
+| [Informe de ejecución](docs/ejecucion.md) | Entorno, comandos, tiempos, incidencias y verificación posterior. |
+| [Registro de defectos](docs/defectos.md) | Defectos reproducidos, severidad, prioridad, estado y evidencia. |
+| [HTML de entrega](reports/entrega/reporte.html) · [log](reports/entrega/execution.log) | Evidencia de la corrida final, independiente de las ejecuciones de trabajo. |
+| [Primera corrida](reports/primera-corrida/reporte.html) · [control de captura](reports/control-captura/reporte.html) | Diagnóstico del checkout y comprobación intencional del mecanismo de evidencia. |
+| `reports/reporte.html`, `reports/execution.log` | Evidencias históricas de la preentrega. |
 
-## Como se separaron las pruebas
+## Alcance de la integración
 
-Cada prueba abre un navegador nuevo. Para las pruebas del catalogo y del carrito se hace el login nuevamente, asi una prueba no queda dependiendo del resultado de otra.
+JSONPlaceholder expone datos públicos de muestra y simula POST y DELETE. Se comprueban los códigos HTTP y el JSON de respuesta de cada operación. Las pruebas son independientes del orden y de las escrituras anteriores. [Guía del servicio](https://jsonplaceholder.typicode.com/guide/).
+
+El [flujo de GitHub Actions](.github/workflows/qa.yml) está preparado para pull requests a `main` y ejecución manual. Usa Python 3.12 en Windows, instala las dependencias y conserva `reports/ultima/` durante 14 días como artefacto `resultados-pytest`. Solo requiere los permisos de lectura del repositorio y acceso a los dos servicios públicos. La imagen del runner incluye Chrome y ChromeDriver. [Inventario oficial del runner](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md).
+
+La ejecución verificada es local. La primera corrida en Actions queda pendiente de publicar la rama con aprobación del titular. Git conserva el historial en la rama local `proyecto-final-integrador`. El repositorio aprobado se llama `pre-entrega-automation-testing-agustin-brizuela`. La consigna sugiere `proyecto-final-automation-testing-agustin-brizuela`.

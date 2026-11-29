@@ -8,6 +8,7 @@ class CartPage:
     CART_ITEMS = (By.CSS_SELECTOR, ".cart_item")
     ITEM_NAMES = (By.CSS_SELECTOR, ".inventory_item_name")
     ITEM_PRICES = (By.CSS_SELECTOR, ".inventory_item_price")
+    CHECKOUT = (By.ID, "checkout")
 
     def __init__(self, driver, timeout=10):
         self.driver = driver
@@ -22,3 +23,6 @@ class CartPage:
 
     def product_prices(self):
         return [element.text for element in self.driver.find_elements(*self.ITEM_PRICES)]
+
+    def checkout(self):
+        self.wait.until(EC.element_to_be_clickable(self.CHECKOUT)).click()

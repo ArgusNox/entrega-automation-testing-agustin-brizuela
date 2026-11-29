@@ -19,9 +19,16 @@ class LoginPage:
         self.wait.until(EC.visibility_of_element_located(self.USERNAME))
         return self
 
-    def login(self, username, password):
+    def submit(self, username, password):
         self.wait.until(EC.visibility_of_element_located(self.USERNAME)).send_keys(username)
         self.driver.find_element(*self.PASSWORD).send_keys(password)
-        self.driver.find_element(*self.LOGIN_BUTTON).click()
+        self.wait.until(EC.element_to_be_clickable(self.LOGIN_BUTTON)).click()
+        return self
+
+    def error_message(self):
+        return self.wait.until(EC.visibility_of_element_located(self.ERROR)).text
+
+    def login(self, username, password):
+        self.submit(username, password)
         self.wait.until(EC.visibility_of_element_located(self.INVENTORY_CONTAINER))
         return self

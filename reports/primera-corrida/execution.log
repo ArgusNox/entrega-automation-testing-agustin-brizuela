@@ -1,0 +1,45 @@
+16:22:27 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_01_leer_publicacion
+16:22:27 | INFO | tests.test_api | GET /posts/1
+16:22:27 | INFO | tests.test_api | HTTP 200 | 0.152 s
+16:22:27 | INFO | tests.conftest | tests/test_api.py::test_API_01_leer_publicacion | call | passed | 0.156 s
+16:22:27 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_02_crear_publicacion_simulada
+16:22:27 | INFO | tests.test_api | POST /posts
+16:22:27 | INFO | tests.test_api | HTTP 201 | 0.230 s
+16:22:27 | INFO | tests.conftest | tests/test_api.py::test_API_02_crear_publicacion_simulada | call | passed | 0.232 s
+16:22:27 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_03_eliminar_publicacion_simulada
+16:22:27 | INFO | tests.test_api | DELETE /posts/1
+16:22:27 | INFO | tests.test_api | HTTP 200 | 0.250 s
+16:22:27 | INFO | tests.conftest | tests/test_api.py::test_API_03_eliminar_publicacion_simulada | call | passed | 0.252 s
+16:22:27 | INFO | tests.conftest | Inicio tests/test_api.py::test_API_04_publicacion_inexistente
+16:22:27 | INFO | tests.test_api | GET /posts/999999
+16:22:38 | INFO | tests.test_api | HTTP 404 | 10.310 s
+16:22:38 | INFO | tests.conftest | tests/test_api.py::test_API_04_publicacion_inexistente | call | passed | 10.312 s
+16:22:38 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario
+16:22:42 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:22:52 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario | call | passed | 10.159 s
+16:22:52 | INFO | tests.conftest | Navegador finalizado
+16:22:54 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_02_catalogo_muestra_lista_nombre_y_precio
+16:22:55 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:22:58 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_02_catalogo_muestra_lista_nombre_y_precio | call | passed | 0.057 s
+16:22:58 | INFO | tests.conftest | Navegador finalizado
+16:23:00 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_03_catalogo_contiene_productos_esperados
+16:23:09 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:23:10 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_03_catalogo_contiene_productos_esperados | call | passed | 0.036 s
+16:23:10 | INFO | tests.conftest | Navegador finalizado
+16:23:12 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Backpack]
+16:23:13 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:23:14 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Backpack] | call | passed | 0.122 s
+16:23:14 | INFO | tests.conftest | Navegador finalizado
+16:23:16 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Bike Light]
+16:23:17 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:23:18 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito[Sauce Labs Bike Light] | call | passed | 0.619 s
+16:23:18 | INFO | tests.conftest | Navegador finalizado
+16:23:20 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_05_login_invalido_permanece_en_acceso
+16:23:21 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:23:21 | INFO | tests.conftest | tests/test_saucedemo.py::test_UI_05_login_invalido_permanece_en_acceso | call | passed | 0.664 s
+16:23:21 | INFO | tests.conftest | Navegador finalizado
+16:23:24 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_06_confirmar_pedido
+16:23:24 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:23:49 | ERROR | tests.conftest | tests/test_saucedemo.py::test_UI_06_confirmar_pedido | call | failed | 10.726 s
+16:23:49 | ERROR | tests.conftest | Captura de tests/test_saucedemo.py::test_UI_06_confirmar_pedido en reports\ultima\evidencias\test_UI_06_confirmar_pedido_20261129_162349_103687.png
+16:23:49 | INFO | tests.conftest | Navegador finalizado

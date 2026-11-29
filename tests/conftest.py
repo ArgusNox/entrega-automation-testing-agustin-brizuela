@@ -1,11 +1,15 @@
 """Configuracion y fixtures que usan las pruebas."""
 
+import base64
 import logging
+import re
 from datetime import datetime
 from pathlib import Path
 
 import pytest
+import pytest_html
 from selenium import webdriver
+from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.chrome.options import Options
 
 from utils.helpers import get_env
@@ -14,24 +18,22 @@ from utils.helpers import get_env
 BASE_URL = get_env("SAUCEDEMO_URL", "https://www.saucedemo.com/")
 USERNAME = get_env("SAUCEDEMO_USER", "standard_user")
 PASSWORD = get_env("SAUCEDEMO_PASSWORD", "secret_sauce")
-EVIDENCE_DIR = Path("reports") / "evidencias"
-Path("reports").mkdir(exist_ok=True)
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(message)s",
-    handlers=[logging.FileHandler("reports/execution.log", encoding="utf-8"), logging.StreamHandler()],
-)
 logger = logging.getLogger(__name__)
 
 
 def _build_driver():
     """Abre Chrome. Por defecto corre sin mostrar la ventana."""
     options = Options()
+    # El perfil temporal usa una clave pública de demostración. Evita el diálogo
+    # nativo del gestor de claves que puede tomar el foco durante la compra.
+    options.add_experimental_option("prefs", {
+        "credentials_enable_service": False,
+        "profile.password_manager_enabled": False,
+        "profile.password_manager_leak_detection": False,
+    })
     if get_env("HEADLESS", "true").lower() not in {"0", "false", "no"}:
         options.add_argument("--headless=new")
     options.add_argument("--window-size=1440,1000")
-    options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
     return webdriver.Chrome(options=options)
@@ -41,7 +43,9 @@ def _build_driver():
 def driver():
     browser = _build_driver()
     browser.implicitly_wait(0)
-    logger.info("Navegador iniciado")
+    browser.set_page_load_timeout(30)
+    logger.info("Chrome %s | ChromeDriver %s", browser.capabilities["browserVersion"],
+                browser.capabilities.get("chrome", {}).get("chromedriverVersion", "").split(" ")[0])
     yield browser
     logger.info("Navegador finalizado")
     browser.quit()
@@ -66,9 +70,8 @@ def base_url():
     return BASE_URL
 
 
-def pytest_configure(config):
-    Path("reports").mkdir(exist_ok=True)
-    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+def pytest_runtest_setup(item):
+    logger.info("Inicio %s", item.nodeid)
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -76,19 +79,30 @@ def pytest_runtest_makereport(item, call):
     """Guarda una captura y la URL si una prueba falla."""
     outcome = yield
     report = outcome.get_result()
-    if report.when != "call" or not report.failed:
+    if report.failed or report.when == "call":
+        logger.log(logging.ERROR if report.failed else logging.INFO, "%s | %s | %s | %.3f s",
+                   item.nodeid, report.when, report.outcome, report.duration)
+    if not report.failed:
         return
 
     browser = item.funcargs.get("driver") or item.funcargs.get("logged_driver")
     if browser is None:
         return
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    safe_name = item.name.replace("/", "_")
-    screenshot = EVIDENCE_DIR / f"{safe_name}_{timestamp}.png"
-    browser.save_screenshot(str(screenshot))
-    (EVIDENCE_DIR / f"{safe_name}_{timestamp}.txt").write_text(
-        f"URL: {browser.current_url}\nTítulo: {browser.title}\n",
-        encoding="utf-8",
-    )
-    logger.error("La prueba %s falló. Evidencia: %s", item.name, screenshot)
+    html_path = item.config.getoption("htmlpath") or "reports/ultima/reporte.html"
+    directory = Path(html_path).parent / "evidencias"
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    safe_name = re.sub(r"[^\w-]", "_", item.name)
+    screenshot = directory / f"{safe_name}_{timestamp}.png"
+    try:
+        directory.mkdir(parents=True, exist_ok=True)
+        png = browser.get_screenshot_as_png()
+        screenshot.write_bytes(png)
+        encoded = base64.b64encode(png).decode("ascii")
+        report.extras = [*getattr(report, "extras", []), pytest_html.extras.png(encoded, name="Captura UI")]
+        screenshot.with_suffix(".txt").write_text(
+            f"URL: {browser.current_url}\nTítulo: {browser.title}\n", encoding="utf-8"
+        )
+        logger.error("Captura de %s en %s", item.nodeid, screenshot)
+    except (WebDriverException, OSError):
+        logger.exception("Error al recoger evidencia para %s", item.nodeid)

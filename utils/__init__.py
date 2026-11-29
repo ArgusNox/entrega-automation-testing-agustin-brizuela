@@ -1,1 +1,1 @@
-\n
+"""Utilidades de configuración."""
