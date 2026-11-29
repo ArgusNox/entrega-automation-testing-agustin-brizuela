@@ -1,6 +1,20 @@
 # Informe de ejecución · 29 de noviembre de 2026
 
-**Resultado de entrega:** 11 aprobadas, 0 fallidas, 0 errores, 0 omitidas, código de salida 0. Duración de la sesión Pytest **60,67 s**. Fueron seis casos de UI con siete ejecuciones por la parametrización del carrito, y cuatro casos de API. La primera prueba comenzó a las 16:26:09, hora de Buenos Aires (UTC−03:00). [HTML de la entrega](../reports/entrega/reporte.html) · [Log con marcas de tiempo](../reports/entrega/execution.log) · [Matriz por caso](trazabilidad.md).
+El PR #1 se fusionó en `main` el 29/11/2026 con el commit de entrega `65c28e2`. La última corrida de Actions del PR correspondió a `353409c` y aprobó las 11 pruebas en 88,04 s. Al revisar la entrega, GitHub no registraba ninguna corrida en la rama `main` posterior al merge. [PR #1](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/pull/1) · [Commit de entrega](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/commit/65c28e22cb302032aff75450455ed9582142df3f) · [Actions del PR](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302997254).
+
+## Historial de GitHub Actions del PR #1
+
+| Commit del PR | Resultado de Pytest | Observación |
+|---|---|---|
+| [294fdbe](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302272312) | 10 aprobadas, 1 error en 67,06 s | UI-04 (Bike Light) agotó la espera del campo de usuario durante la preparación. El artefacto carecía de captura. |
+| [e2d331d](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302711168) | 9 aprobadas, 2 errores en 64,69 s | UI-04 pasó. Las capturas de UI-03 y UI-06 mostraron Chrome en blanco con URL `data:,`. La causa exacta del error anterior de UI-04 quedó indeterminada. |
+| [353409c](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302997254) | 11 aprobadas en 88,04 s | Pasaron las siete ejecuciones de UI y las cuatro de API. |
+
+El commit de entrega incluye la captura de fallos durante la preparación en `tests/conftest.py` y un único reintento de navegación en `pages/login_page.py` cuando vence la espera y Chrome permanece en `data:,`.
+
+## Historial de ejecución local
+
+**Corrida local archivada.** 11 aprobadas, 0 fallidas, 0 errores, 0 omitidas, código de salida 0. Duración de la sesión Pytest **60,67 s**. Fueron seis casos de UI con siete ejecuciones por la parametrización del carrito, y cuatro casos de API. La primera prueba comenzó a las 16:26:09, hora de Buenos Aires (UTC−03:00). [HTML de la entrega](../reports/entrega/reporte.html) · [Log con marcas de tiempo](../reports/entrega/execution.log) · [Matriz por caso](trazabilidad.md).
 
 ## Entorno
 
@@ -41,4 +55,4 @@ Se desactivaron el guardado de contraseñas y el aviso de credenciales expuestas
 
 **Control del mecanismo de captura.** En un proceso separado se configuró `SAUCEDEMO_USER=qa_user_inexistente` y se ejecutó `pytest tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario --html=reports/control-captura/reporte.html -o log_file=reports/control-captura/execution.log --tb=short`. Como UI-01 espera un login válido, falló por `TimeoutException` al esperar el inventario (1 fallida en 13,77 s). El hook produjo PNG, TXT y una imagen embebida en el HTML. Se decodificaron las imágenes embebidas de este control y de la primera corrida y se compararon byte a byte con sus PNG. Este diagnóstico deliberado queda fuera del total de entrega. [Reporte del control](../reports/control-captura/reporte.html) · [PNG](../reports/control-captura/evidencias/test_UI_01_login_con_usuario_valido_muestra_inventario_20261129_162341_341413.png).
 
-La corrida de entrega terminó sin fallos y, por ello, su directorio contiene el HTML y el log. La verificación en un runner de GitHub Actions sigue pendiente de publicación autorizada de la rama.
+La corrida local archivada en `reports/entrega/` terminó sin fallos y su directorio contiene el HTML y el log.
