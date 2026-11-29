@@ -1,1 +1,1 @@
-\n
+"""Objetos de página de SauceDemo."""

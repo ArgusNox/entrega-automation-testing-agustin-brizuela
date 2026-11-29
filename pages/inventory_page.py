@@ -25,10 +25,10 @@ class InventoryPage:
         return [element.text for element in self.driver.find_elements(*self.ITEM_PRICES)]
 
     def add_product(self, product_name):
-        item = self.wait.until(EC.presence_of_element_located(
-            (By.XPATH, f"//div[contains(@class,'inventory_item')][.//div[contains(@class,'inventory_item_name') and normalize-space()=\"{product_name}\"]]")))
-        item.find_element(By.CSS_SELECTOR, "button").click()
+        product_id = product_name.lower().replace(" ", "-")
+        button = (By.ID, f"add-to-cart-{product_id}")
+        self.wait.until(EC.element_to_be_clickable(button)).click()
         return self
 
     def cart(self):
-        self.driver.find_element(*self.CART_LINK).click()
+        self.wait.until(EC.element_to_be_clickable(self.CART_LINK)).click()

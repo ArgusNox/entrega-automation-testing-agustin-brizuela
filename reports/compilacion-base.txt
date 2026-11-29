@@ -1,0 +1,9 @@
+7016eab:pages/__init__.py | reproducción 1 | bytes 5c 6e | línea 1 | SyntaxError: unexpected character after line continuation character
+7016eab:pages/__init__.py | reproducción 2 | bytes 5c 6e | línea 1 | SyntaxError: unexpected character after line continuation character
+pages/__init__.py | rama del proyecto final | compilación correcta
+7016eab:tests/__init__.py | reproducción 1 | bytes 5c 6e | línea 1 | SyntaxError: unexpected character after line continuation character
+7016eab:tests/__init__.py | reproducción 2 | bytes 5c 6e | línea 1 | SyntaxError: unexpected character after line continuation character
+tests/__init__.py | rama del proyecto final | compilación correcta
+7016eab:utils/__init__.py | reproducción 1 | bytes 5c 6e | línea 1 | SyntaxError: unexpected character after line continuation character
+7016eab:utils/__init__.py | reproducción 2 | bytes 5c 6e | línea 1 | SyntaxError: unexpected character after line continuation character
+utils/__init__.py | rama del proyecto final | compilación correcta

@@ -1,0 +1,5 @@
+16:23:29 | INFO | tests.conftest | Inicio tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario
+16:23:30 | INFO | tests.conftest | Chrome 158.0.8127.37 | ChromeDriver 158.0.8127.88
+16:23:41 | ERROR | tests.conftest | tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario | call | failed | 10.538 s
+16:23:41 | ERROR | tests.conftest | Captura de tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario en reports\control-captura\evidencias\test_UI_01_login_con_usuario_valido_muestra_inventario_20261129_162341_341413.png
+16:23:41 | INFO | tests.conftest | Navegador finalizado

@@ -1,0 +1,9 @@
+{
+  "products": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+  "invalid_login": {
+    "username": "qa_user_inexistente",
+    "password": "ejemplo-invalido",
+    "error": "Username and password do not match any user in this service"
+  },
+  "customer": {"first_name": "Ana", "last_name": "Prueba", "postal_code": "1000"}
+}

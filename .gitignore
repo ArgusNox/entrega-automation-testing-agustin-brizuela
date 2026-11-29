@@ -6,5 +6,6 @@ venv/
 env/
 htmlcov/
 reports/assets/
+reports/ultima/
 .idea/
 .vscode/
