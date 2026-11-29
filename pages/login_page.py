@@ -1,3 +1,6 @@
+import logging
+
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -16,7 +19,15 @@ class LoginPage:
 
     def open(self, url):
         self.driver.get(url)
-        self.wait.until(EC.visibility_of_element_located(self.USERNAME))
+        form_ready = EC.visibility_of_element_located(self.USERNAME)
+        try:
+            self.wait.until(form_ready)
+        except TimeoutException:
+            if self.driver.current_url != "data:,":
+                raise
+            logging.getLogger(__name__).warning("Chrome sigue en data:, se repite la navegación inicial")
+            self.driver.get(url)
+            self.wait.until(form_ready)
         return self
 
     def submit(self, username, password):
