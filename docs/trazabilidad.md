@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-Corrida de entrega del 29/11/2026. Los identificadores de los nodos Pytest usan guion bajo, por ejemplo `test_UI_06_confirmar_pedido`. Cada fila corresponde a una ejecución del [reporte HTML](../reports/entrega/reporte.html). La duración es la que presenta pytest-html, incluida la preparación y el cierre. [Criterios y pasos de los casos](diseno.md).
+La tabla corresponde a la corrida local del 29/11/2026. Cada fila es una ejecución del [reporte HTML](../reports/entrega/reporte.html). En Pytest, los nombres de caso llevan guion bajo; por ejemplo `test_UI_06_confirmar_pedido`. La duración incluye la preparación y el cierre del test. Los pasos y criterios están en [diseño y casos](diseno.md).
 
 | Historia | Caso | Escenario o variante | Resultado | Duración HTML |
 |---|---|---|---|---:|
@@ -20,8 +20,8 @@ Corrida de entrega del 29/11/2026. Los identificadores de los nodos Pytest usan 
 
 | ID | Requisito verificable | Evidencia |
 |---|---|---|
-| QA-01 | Cada caso de UI crea su propio perfil y sesión. Los de API usan datos independientes. | [Fixtures](../tests/conftest.py), [log por caso](../reports/entrega/execution.log) y [ejecución aislada de UI-06](ejecucion.md). |
-| QA-02 | Las páginas encapsulan interacción y esperas. UI-04 toma sus dos productos del JSON. | [Páginas](../pages), [datos](../data/saucedemo.json) y dos filas UI-04 en la matriz. |
-| QA-03 | Los cuatro casos HTTP validan estado, tipo de contenido y cuerpo con timeouts. | [Pruebas API](../tests/test_api.py) y estados HTTP en el log. |
-| QA-04 | Un fallo de UI con navegador activo genera evidencia local e imagen embebida. | [Control de captura](../reports/control-captura/reporte.html) y [fallo observado en UI-06](../reports/primera-corrida/reporte.html). |
-| QA-05 | Se conservan entorno, duración, fallos y defectos reproducidos. | [Informe](ejecucion.md) y [registro de defectos](defectos.md). |
+| QA-01 | Cada prueba de UI abre su propio Chrome y no depende de otra. Las pruebas de API también se pueden correr por separado. | [Fixtures](../tests/conftest.py), [log por caso](../reports/entrega/execution.log) y [ejecución aislada de UI-06](ejecucion.md). |
+| QA-02 | Cada página reúne sus selectores, acciones y esperas. UI-04 lee los dos productos del JSON. | [Páginas](../pages), [datos](../data/saucedemo.json) y dos filas UI-04 en la matriz. |
+| QA-03 | Los cuatro casos de API revisan el estado, el tipo de contenido y el JSON, con tiempos de espera definidos. | [Pruebas API](../tests/test_api.py) y estados HTTP en el log. |
+| QA-04 | Si falla una prueba de UI y Chrome sigue disponible, se guarda una captura y se añade al reporte HTML. | [Control de captura](../reports/control-captura/reporte.html) y [fallo observado en UI-06](../reports/primera-corrida/reporte.html). |
+| QA-05 | El informe guarda el entorno, los tiempos, los fallos investigados y los defectos reproducidos. | [Informe](ejecucion.md) y [registro de defectos](defectos.md). |

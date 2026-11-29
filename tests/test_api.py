@@ -1,4 +1,4 @@
-"""Contrato HTTP de JSONPlaceholder. Las escrituras son simuladas."""
+"""Pruebas de la API de JSONPlaceholder; POST y DELETE son simulados."""
 
 import logging
 

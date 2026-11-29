@@ -1,4 +1,4 @@
-"""Configuracion y fixtures que usan las pruebas."""
+"""Configuración de las pruebas y sus recursos."""
 
 import base64
 import logging
@@ -23,10 +23,9 @@ ACTIVE_BROWSER = pytest.StashKey[webdriver.Chrome]()
 
 
 def _build_driver():
-    """Abre Chrome. Por defecto corre sin mostrar la ventana."""
+    """Abre Chrome; por defecto, la ventana queda oculta."""
     options = Options()
-    # El perfil temporal usa una clave pública de demostración. Evita el diálogo
-    # nativo del gestor de claves que puede tomar el foco durante la compra.
+    # Desactiva los avisos del gestor de contraseñas en el perfil temporal.
     options.add_experimental_option("prefs", {
         "credentials_enable_service": False,
         "profile.password_manager_enabled": False,
@@ -50,12 +49,12 @@ def driver(request):
     logger.info("Chrome %s | ChromeDriver %s", browser.capabilities["browserVersion"],
                 browser.capabilities.get("chrome", {}).get("chromedriverVersion", "").split(" ")[0])
     yield browser
-    logger.info("Navegador finalizado")
+    logger.info("Chrome cerrado")
 
 
 @pytest.fixture
 def logged_driver(driver):
-    """Driver que ya entra logueado para probar el inventario."""
+    """Abre una sesión para las pruebas que necesitan el inventario."""
     from pages.login_page import LoginPage
 
     LoginPage(driver).open(BASE_URL).login(USERNAME, PASSWORD)
@@ -78,7 +77,7 @@ def pytest_runtest_setup(item):
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    """Guarda una captura y la URL si una prueba falla."""
+    """Si falla una prueba, guarda una captura y los datos de la página."""
     outcome = yield
     report = outcome.get_result()
     if report.failed or report.when == "call":

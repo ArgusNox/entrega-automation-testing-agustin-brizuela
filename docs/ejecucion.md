@@ -1,6 +1,8 @@
 # Informe de ejecución · 29 de noviembre de 2026
 
-El PR #1 se fusionó en `main` el 29/11/2026 con el commit de entrega `65c28e2`. La última corrida de Actions del PR correspondió a `353409c` y aprobó las 11 pruebas en 88,04 s. Al revisar la entrega, GitHub no registraba ninguna corrida en la rama `main` posterior al merge. [PR #1](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/pull/1) · [Commit de entrega](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/commit/65c28e22cb302032aff75450455ed9582142df3f) · [Actions del PR](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302997254).
+Este informe guarda los resultados de la corrida local y de las pruebas de GitHub Actions del PR #1. Cada resultado corresponde al commit y al momento indicados. Para ver ejecuciones posteriores, consultá la pestaña [Actions](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions).
+
+El PR #1 se fusionó en `main` con el commit `65c28e2`. La última corrida de Actions de ese PR fue sobre `353409c`: aprobó las 11 pruebas en 88,04 s. En ese momento, GitHub todavía no mostraba ejecuciones posteriores en `main`. [PR #1](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/pull/1) · [Commit](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/commit/65c28e22cb302032aff75450455ed9582142df3f) · [Actions del PR](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302997254).
 
 ## Historial de GitHub Actions del PR #1
 
@@ -12,9 +14,9 @@ El PR #1 se fusionó en `main` el 29/11/2026 con el commit de entrega `65c28e2`.
 
 El commit de entrega incluye la captura de fallos durante la preparación en `tests/conftest.py` y un único reintento de navegación en `pages/login_page.py` cuando vence la espera y Chrome permanece en `data:,`.
 
-## Historial de ejecución local
+## Corrida local de entrega
 
-**Corrida local archivada.** 11 aprobadas, 0 fallidas, 0 errores, 0 omitidas, código de salida 0. Duración de la sesión Pytest **60,67 s**. Fueron seis casos de UI con siete ejecuciones por la parametrización del carrito, y cuatro casos de API. La primera prueba comenzó a las 16:26:09, hora de Buenos Aires (UTC−03:00). [HTML de la entrega](../reports/entrega/reporte.html) · [Log con marcas de tiempo](../reports/entrega/execution.log) · [Matriz por caso](trazabilidad.md).
+En esta corrida pasaron las 11 pruebas: seis casos de UI (siete ejecuciones por las dos variantes del carrito) y cuatro de API. No hubo fallos ni pruebas omitidas. Pytest tardó **60,67 s**. La corrida empezó a las 16:26:09, hora de Buenos Aires (UTC−03:00). [Reporte HTML](../reports/entrega/reporte.html) · [Log](../reports/entrega/execution.log) · [Matriz de trazabilidad](trazabilidad.md).
 
 ## Entorno
 
@@ -29,9 +31,9 @@ El commit de entrega incluye la captura de fallos durante la preparación en `te
 
 ## Comandos y resultados
 
-Se inspeccionaron `git status --short --branch`, `git ls-files`, `git log -5 --oneline --decorate`, el README, los módulos, los requisitos, la configuración y los dos archivos de reporte históricos. La copia recién clonada estaba limpia. Se creó la rama con `git switch -c proyecto-final-integrador`.
+La revisión inicial incluyó el estado de Git, los archivos del proyecto, el README, las dependencias, la configuración y los reportes de la preentrega. La copia recién clonada estaba limpia. El trabajo se hizo en la rama `proyecto-final-integrador`.
 
-Se ejecutaron `python -m venv .venv` con el intérprete 3.12.14 disponible en el equipo y `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. La descarga de dependencias y las pruebas en vivo necesitaron acceso de red. Los siguientes comandos se ejecutaron desde la raíz del proyecto, con el Python del entorno virtual.
+Se creó el entorno con Python 3.12.14 y se instalaron las dependencias desde `requirements.txt`. Tanto la instalación como las pruebas en vivo necesitaron conexión a Internet. Los comandos de la tabla se ejecutaron desde la carpeta raíz, usando Python del entorno virtual.
 
 | Comando (argumentos después de `python -m`) | Resultado |
 |---|---|
@@ -45,14 +47,13 @@ Se ejecutaron `python -m venv .venv` con el intérprete 3.12.14 disponible en el
 
 ## Disponibilidad y alcance
 
-JSONPlaceholder respondió durante la corrida de entrega. GET del recurso 1 devolvió 200 en 6,139 s, POST devolvió 201 en 0,230 s, DELETE devolvió 200 en 3,258 s y la consulta del ID inexistente devolvió el 404 esperado en 1,240 s. Son tiempos de respuesta HTTP registrados por Requests. El servicio simula las escrituras. SauceDemo permitió completar la compra y mostró la confirmación prevista. Las verificaciones corresponden al periodo de la corrida. [Log por operación](../reports/entrega/execution.log) · [Guía de JSONPlaceholder](https://jsonplaceholder.typicode.com/guide/).
+Durante la corrida, JSONPlaceholder respondió a las cuatro pruebas: GET devolvió 200, POST 201, DELETE 200 y el ID inexistente 404. Requests registró los tiempos que aparecen en el log. JSONPlaceholder simula las escrituras. En SauceDemo se completó la compra y apareció el mensaje de confirmación. Estos resultados corresponden a esa corrida. [Log por operación](../reports/entrega/execution.log) · [Guía de JSONPlaceholder](https://jsonplaceholder.typicode.com/guide/).
 
 ## Fallos investigados y evidencia
 
-**UI-06, primera corrida.** Selenium lanzó `TimeoutException` esperando el formulario después de pulsar Checkout. La URL y el PNG situaban el navegador en `/cart.html`, con la mochila en el carrito. En el intento aislado se abrió `/checkout-step-one.html`, pero los campos seguían vacíos y la espera del botón Finish agotó sus 10 s. Se conservan ambas capturas. [Carrito](../reports/primera-corrida/evidencias/test_UI_06_confirmar_pedido_20261129_162349_103687.png) · [Formulario](../reports/checkout-aislado/evidencias/test_UI_06_confirmar_pedido_20261129_162433_179923.png).
+**UI-06, primera corrida.** Selenium agotó el tiempo de espera del formulario después de pulsar Checkout. La captura y la URL mostraban `/cart.html` con la mochila en el carrito. En la prueba aislada se abrió `/checkout-step-one.html`, pero los campos quedaron vacíos y la espera del botón Finish llegó a 10 s. Se guardaron las dos capturas. [Carrito](../reports/primera-corrida/evidencias/test_UI_06_confirmar_pedido_20261129_162349_103687.png) · [Formulario](../reports/checkout-aislado/evidencias/test_UI_06_confirmar_pedido_20261129_162433_179923.png).
 
-Se desactivaron el guardado de contraseñas y el aviso de credenciales expuestas en el perfil temporal de WebDriver. Con esa configuración, UI-06 llegó a la confirmación en la verificación aislada y en las dos corridas completas. La interferencia de un diálogo nativo es una explicación probable. La evidencia capturada muestra el contenido de la página y no identifica directamente el diálogo.
+En el perfil temporal de WebDriver se desactivaron el guardado de contraseñas y el aviso de credenciales expuestas. Después de ese cambio, UI-06 llegó a la confirmación en la prueba aislada y en las dos corridas completas. Es posible que un aviso del gestor de contraseñas hubiera interferido, pero las capturas no muestran ese diálogo y no permiten confirmarlo.
 
-**Control del mecanismo de captura.** En un proceso separado se configuró `SAUCEDEMO_USER=qa_user_inexistente` y se ejecutó `pytest tests/test_saucedemo.py::test_UI_01_login_con_usuario_valido_muestra_inventario --html=reports/control-captura/reporte.html -o log_file=reports/control-captura/execution.log --tb=short`. Como UI-01 espera un login válido, falló por `TimeoutException` al esperar el inventario (1 fallida en 13,77 s). El hook produjo PNG, TXT y una imagen embebida en el HTML. Se decodificaron las imágenes embebidas de este control y de la primera corrida y se compararon byte a byte con sus PNG. Este diagnóstico deliberado queda fuera del total de entrega. [Reporte del control](../reports/control-captura/reporte.html) · [PNG](../reports/control-captura/evidencias/test_UI_01_login_con_usuario_valido_muestra_inventario_20261129_162341_341413.png).
+**Prueba de las capturas.** Para comprobar el mecanismo, se ejecutó UI-01 con el usuario inválido `qa_user_inexistente`. La prueba falló al esperar el inventario, como era de esperarse: el caso requiere un login válido. El hook guardó un PNG y un TXT con la URL y el título, y añadió la imagen al HTML. Las imágenes del control y de la primera corrida se compararon byte por byte con sus PNG. Esta prueba intencional no forma parte de las once ejecuciones de entrega. [Reporte del control](../reports/control-captura/reporte.html) · [PNG](../reports/control-captura/evidencias/test_UI_01_login_con_usuario_valido_muestra_inventario_20261129_162341_341413.png).
 
-La corrida local archivada en `reports/entrega/` terminó sin fallos y su directorio contiene el HTML y el log.

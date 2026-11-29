@@ -19,12 +19,12 @@ class CheckoutPage:
         self.wait = WebDriverWait(driver, timeout)
 
     def enter_customer(self, first_name, last_name, postal_code):
-        logger.info("Completando los datos de envío")
+        logger.info("Cargo los datos de envío")
         for locator, value in ((self.FIRST_NAME, first_name), (self.LAST_NAME, last_name),
                                (self.POSTAL_CODE, postal_code)):
             field = self.wait.until(EC.visibility_of_element_located(locator), f"Campo ausente: {locator[1]}")
             field.send_keys(value)
-        logger.info("Continuando al resumen del pedido")
+        logger.info("Abro el resumen del pedido")
         self.wait.until(EC.element_to_be_clickable(self.CONTINUE)).click()
 
     def summary_products(self):
@@ -32,6 +32,6 @@ class CheckoutPage:
         return [item.text for item in self.wait.until(EC.visibility_of_all_elements_located(self.ITEMS))]
 
     def finish(self):
-        logger.info("Confirmando el pedido")
+        logger.info("Confirmo el pedido")
         self.wait.until(EC.element_to_be_clickable(self.FINISH)).click()
         return self.wait.until(EC.visibility_of_element_located(self.CONFIRMATION)).text

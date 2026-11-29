@@ -1,6 +1,6 @@
-"""Pruebas principales de SauceDemo.
+"""Pruebas de UI para SauceDemo.
 
-Cada prueba abre su propio navegador y no usa el estado de otra.
+Cada prueba abre su propio Chrome y no depende del resultado de otra.
 """
 
 import json
@@ -21,7 +21,7 @@ DATA = json.loads((Path(__file__).resolve().parents[1] / "data/saucedemo.json").
 
 @pytest.mark.login
 def test_UI_01_login_con_usuario_valido_muestra_inventario(driver, base_url, credentials):
-    """Con los datos correctos se entra al inventario."""
+    """Con credenciales válidas, se abre el inventario."""
     LoginPage(driver).open(base_url).login(credentials["username"], credentials["password"])
 
     inventory = InventoryPage(driver).wait_until_loaded()
@@ -31,7 +31,7 @@ def test_UI_01_login_con_usuario_valido_muestra_inventario(driver, base_url, cre
 
 @pytest.mark.catalog
 def test_UI_02_catalogo_muestra_lista_nombre_y_precio(logged_driver):
-    """Cada producto tiene nombre y precio."""
+    """El catálogo muestra nombres y precios."""
     inventory = InventoryPage(logged_driver).wait_until_loaded()
     names = inventory.product_names()
     prices = inventory.product_prices()
@@ -44,7 +44,7 @@ def test_UI_02_catalogo_muestra_lista_nombre_y_precio(logged_driver):
 
 @pytest.mark.catalog
 def test_UI_03_catalogo_contiene_productos_esperados(logged_driver):
-    """Se revisan dos productos que tienen que estar en la lista."""
+    """El catálogo incluye los productos del archivo JSON."""
     inventory = InventoryPage(logged_driver).wait_until_loaded()
     names = inventory.product_names()
 
@@ -55,7 +55,7 @@ def test_UI_03_catalogo_contiene_productos_esperados(logged_driver):
 @pytest.mark.cart
 @pytest.mark.parametrize("product", DATA["products"])
 def test_UI_04_agregar_producto_muestra_el_item_correcto_en_carrito(logged_driver, product):
-    """El producto agregado aparece en el carrito."""
+    """El producto elegido aparece en el carrito."""
     InventoryPage(logged_driver).wait_until_loaded().add_product(product).cart()
 
     cart = CartPage(logged_driver).wait_until_loaded()

@@ -1,12 +1,12 @@
 # Proyecto Final Integrador de Automatización QA
 
-Este proyecto amplía la preentrega de Agustín Brizuela. Automatiza el recorrido de compra en SauceDemo, desde el login hasta la confirmación, y verifica el contrato HTTP de JSONPlaceholder. La suite contiene seis casos de UI y cuatro de API. El carrito se ejecuta con dos productos, para un total de once ejecuciones.
+En esta versión amplié el trabajo que empecé en la preentrega. Las pruebas recorren SauceDemo desde el inicio de sesión hasta la confirmación de una compra. También comprueban respuestas de JSONPlaceholder. Hay seis casos de UI y cuatro de API; como el carrito se prueba con dos productos, Pytest ejecuta once pruebas en total.
 
 ## Instalación
 
-Se necesitan Python 3.10 o superior, Git, acceso a Internet y Google Chrome para las pruebas de UI. Selenium Manager resuelve el controlador compatible y puede descargarlo en el primer uso. Basta con Python y las dependencias del proyecto para correr el grupo de API.
+Para correr las pruebas de UI necesitás Python 3.10 o superior, Git, conexión a Internet y Google Chrome. La primera vez, Selenium Manager descarga el controlador compatible con tu versión de Chrome. Para las pruebas de API alcanza con Python, las dependencias e Internet.
 
-Desde la raíz del repositorio, en PowerShell:
+En PowerShell, abrí la carpeta del proyecto y ejecutá:
 
 ```powershell
 python -m venv .venv
@@ -24,7 +24,7 @@ python3 -m venv .venv
 
 ## Ejecución
 
-Los ejemplos siguientes usan PowerShell. En Linux o macOS se sustituye el ejecutable por `.venv/bin/python`.
+Estos comandos son para PowerShell. Si usás Linux o macOS, reemplazá el ejecutable de Windows por `.venv/bin/python`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -m ui
@@ -32,13 +32,13 @@ Los ejemplos siguientes usan PowerShell. En Linux o macOS se sustituye el ejecut
 .\.venv\Scripts\python.exe -m pytest tests/test_saucedemo.py::test_UI_06_confirmar_pedido
 ```
 
-Chrome se inicia en modo headless, con un perfil temporal por prueba. Para ver la ventana, configurar `$env:HEADLESS = "false"` antes de ejecutar. Las variables opcionales `SAUCEDEMO_URL`, `SAUCEDEMO_USER` y `SAUCEDEMO_PASSWORD` permiten cambiar el sitio o la cuenta de demostración. El valor predeterminado apunta al sitio público con su usuario estándar. Las credenciales de prueba inválidas y los datos de envío son ficticios.
+Por defecto, Chrome corre en segundo plano y cada prueba usa una sesión nueva. Si querés ver la ventana, antes de correr Pytest configurá `$env:HEADLESS = "false"`. También podés cambiar el sitio o la cuenta con `SAUCEDEMO_URL`, `SAUCEDEMO_USER` y `SAUCEDEMO_PASSWORD`. En `data/saucedemo.json` están las credenciales de prueba y los datos de envío de ejemplo.
 
 ## Cómo leer los resultados
 
-Pytest genera un HTML autocontenido en `reports/ultima/reporte.html` y registra la actividad en `reports/ultima/execution.log`. Abrir el HTML en un navegador y expandir la fila de interés para ver el resultado, la duración y, ante un fallo, la traza. Filtrar el log por el identificador del caso para revisar la fase, el estado HTTP o la versión del navegador.
+Pytest guarda el reporte HTML en `reports/ultima/reporte.html` y el log en `reports/ultima/execution.log`. Abrí el HTML en un navegador y desplegá el caso que quieras revisar. Ahí vas a ver el resultado, la duración y el detalle de cualquier fallo. En el log, buscá el identificador del test para encontrar los pasos registrados, la respuesta HTTP o la versión de Chrome.
 
-Ante una falla de UI con navegador disponible, el proyecto guarda el PNG y un TXT con URL y título en `evidencias/`, junto al HTML, e incorpora la imagen al reporte. El nombre contiene el test y la fecha/hora. El HTML y el log de trabajo se reemplazan en cada corrida. Para archivar otra ejecución, usar una carpeta nueva en ambas opciones:
+Si falla una prueba de UI y Chrome sigue abierto, Pytest guarda una captura PNG y un archivo TXT con la URL y el título de la página. Ambos quedan en `evidencias/`, junto al reporte, y la captura también aparece dentro del HTML. El nombre incluye el test y la fecha. Cada corrida reemplaza el reporte y el log. Si querés conservarlos, guardalos en una carpeta nueva:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v --durations=0 --html=reports/mi-corrida/reporte.html -o log_file=reports/mi-corrida/execution.log
@@ -57,14 +57,14 @@ Ante una falla de UI con navegador disponible, el proyecto guarda el PNG y un TX
 | [Registro de defectos](docs/defectos.md) | Defectos reproducidos, severidad, prioridad, estado y evidencia. |
 | [HTML local de entrega](reports/entrega/reporte.html) · [log](reports/entrega/execution.log) | Evidencia de la corrida local de 60,67 s, anterior a las verificaciones del PR. |
 | [Primera corrida](reports/primera-corrida/reporte.html) · [control de captura](reports/control-captura/reporte.html) | Diagnóstico del checkout y comprobación intencional del mecanismo de evidencia. |
-| `reports/reporte.html`, `reports/execution.log` | Evidencias históricas de la preentrega. |
+| `reports/reporte.html`, `reports/execution.log` | Reportes y logs de la entrega anterior, conservados como referencia. |
 
 ## Alcance de la integración
 
-JSONPlaceholder expone datos públicos de muestra y simula POST y DELETE. Se comprueban los códigos HTTP y el JSON de respuesta de cada operación. Las pruebas son independientes del orden y de las escrituras anteriores. [Guía del servicio](https://jsonplaceholder.typicode.com/guide/).
+JSONPlaceholder ofrece datos de ejemplo y simula las operaciones POST y DELETE. Las pruebas revisan el código HTTP y el JSON que devuelve cada petición; no esperan que los cambios queden guardados. [Guía del servicio](https://jsonplaceholder.typicode.com/guide/).
 
-El [flujo de GitHub Actions](.github/workflows/qa.yml) está preparado para pull requests a `main` y ejecución manual. Usa Python 3.12 en Windows, instala las dependencias y conserva `reports/ultima/` durante 14 días como artefacto `resultados-pytest`. Solo requiere los permisos de lectura del repositorio y acceso a los dos servicios públicos. La imagen del runner incluye Chrome y ChromeDriver. [Inventario oficial del runner](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md).
+El [workflow de GitHub Actions](.github/workflows/qa.yml) corre cuando se abre un pull request a `main` y también se puede iniciar a mano. Usa Windows con Python 3.12, instala las dependencias y guarda `reports/ultima/` como artefacto durante 14 días. Necesita conexión a Internet para instalar los paquetes y acceder a SauceDemo y JSONPlaceholder. El runner ya incluye Chrome y ChromeDriver. [Detalles del runner](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md).
 
-El repositorio de entrega es [ArgusNox/proyecto-final-automation-testing-agustin-brizuela](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela).
+El código está publicado en mi [repositorio de GitHub](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela).
 
-El PR #1 se fusionó en `main` el 29/11/2026 con el commit de entrega `65c28e2`. La última corrida de Actions del PR correspondió a `353409c` y aprobó las 11 pruebas en 88,04 s. Al revisar la entrega, GitHub no registraba ninguna corrida en la rama `main` posterior al merge. [PR #1](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/pull/1) · [Commit de entrega](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/commit/65c28e22cb302032aff75450455ed9582142df3f) · [Actions del PR](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions/runs/46302997254).
+Las ejecuciones más recientes están en la pestaña [GitHub Actions](https://github.com/ArgusNox/proyecto-final-automation-testing-agustin-brizuela/actions). En `docs/ejecucion.md` dejé el detalle de las corridas y de los fallos que se investigaron.

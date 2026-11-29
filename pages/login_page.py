@@ -25,7 +25,7 @@ class LoginPage:
         except TimeoutException:
             if self.driver.current_url != "data:,":
                 raise
-            logging.getLogger(__name__).warning("Chrome sigue en data:, se repite la navegación inicial")
+            logging.getLogger(__name__).warning("Chrome sigue en data:, vuelvo a abrir la página")
             self.driver.get(url)
             self.wait.until(form_ready)
         return self
